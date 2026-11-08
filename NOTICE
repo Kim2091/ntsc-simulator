@@ -1,0 +1,13 @@
+NTSC Composite Simulator
+Copyright 2026 Kim2091 (Sparkles) and Joey Ballentine
+
+The original Python and Rust NTSC pipeline is by Joey Ballentine
+(https://github.com/joeyballentine/ntsc-simulator), licensed under the Apache
+License 2.0 with his permission. The VHS, deck, capture and DVD models, the GUI
+and the later rework are by Kim2091 (Sparkles).
+
+Website: https://www.kim2091.art/
+GitHub:  https://github.com/Kim2091
+Ko-fi:   https://ko-fi.com/kim20913944
+
+This product includes third-party software; see THIRD_PARTY_LICENSES.md.

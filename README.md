@@ -517,7 +517,7 @@ The DVD samples need ffmpeg on the `PATH`. The scene and its bitmap font are dra
 
 ## Third-party licences
 
-This repository does not yet state a licence for its own code. Direct dependencies:
+NTSC Composite Simulator is licensed under the [Apache License 2.0](LICENSE). Joey Ballentine wrote the original pipeline and agreed to this licence for his code. Ship [NOTICE](NOTICE) with any copy or binary. Direct dependencies:
 
 | Crate | Licence | Used for |
 |---|---|---|
