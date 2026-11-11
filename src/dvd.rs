@@ -738,7 +738,6 @@ pub fn encoder_args(cfg: &DvdConfig) -> Vec<String> {
         // Closed GOPs of fixed length: no extra I pictures at scene cuts
         // (ffmpeg cannot combine closed GOPs with scene-cut detection).
         "-sc_threshold", "1000000000",
-        "-intra_dc_precision", "1", // 9-bit DC, as most DVD encoders use
         "-intra_vlc", "1",
         "-mbd", "rd", "-trellis", "1",
         "-seq_disp_ext", "1", "-video_format", "2", // NTSC
@@ -748,6 +747,8 @@ pub fn encoder_args(cfg: &DvdConfig) -> Vec<String> {
     .iter()
     .map(|s| s.to_string())
     .collect();
+    // 9-bit DC, as most DVD encoders use.
+    a.extend(intra_dc_precision_args());
     a.extend([
         "-b:v".into(), format!("{:.0}", cfg.bitrate * 1e6),
         "-maxrate".into(), format!("{:.0}", cfg.maxrate * 1e6),
@@ -767,6 +768,25 @@ pub fn encoder_args(cfg: &DvdConfig) -> Vec<String> {
         a.extend(["-intra_matrix".into(), join(&intra), "-inter_matrix".into(), join(&inter)]);
     }
     a
+}
+
+/// The option that sets 9-bit intra DC.  Newer ffmpeg builds have
+/// `mpeg2video`'s private `-intra_dc_precision` (DC bits − 8) and deprecate
+/// the generic `-dc`; older builds have only `-dc`, which takes 9 as 9 bits.
+fn intra_dc_precision_args() -> [String; 2] {
+    static PRIVATE: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    let private = *PRIVATE.get_or_init(|| {
+        tool("ffmpeg")
+            .args(["-hide_banner", "-h", "encoder=mpeg2video"])
+            .output()
+            .map(|o| String::from_utf8_lossy(&o.stdout).contains("-intra_dc_precision"))
+            .unwrap_or(false)
+    });
+    if private {
+        ["-intra_dc_precision".into(), "1".into()]
+    } else {
+        ["-dc".into(), "9".into()]
+    }
 }
 
 fn tool(program: &str) -> std::process::Command {
