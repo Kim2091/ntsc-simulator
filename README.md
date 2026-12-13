@@ -40,7 +40,7 @@ It is built for people who need believable analog and early-digital artefacts, f
 
 ## Building
 
-Ready-made programs are on the [releases page](https://github.com/Kim2091/ntsc-simulator/releases). The Linux build needs glibc 2.35 or newer (Ubuntu 22.04, Debian 12, Fedora 36 or later).
+Ready-made programs are on the [releases page](https://github.com/Kim2091/ntsc-simulator/releases). The Linux build needs glibc 2.35 or newer (Ubuntu 22.04, Debian 12, Fedora 36 or later); run `./install.sh` in the unpacked folder to add the GUI to your application menu with its icon (`./install.sh --remove` undoes it). Wayland desktops show a generic icon without it.
 
 Requirements to build it yourself:
 

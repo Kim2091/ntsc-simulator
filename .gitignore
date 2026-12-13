@@ -8,5 +8,7 @@ target/
 
 # Allow the README's images
 !docs/images/*.png
+# and the app icon
+!assets/icon.png
 input/
 output/

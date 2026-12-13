@@ -98,9 +98,15 @@ fn main() -> eframe::Result {
     if let Some(n) = args.threads {
         rayon::ThreadPoolBuilder::new().num_threads(n.max(1)).build_global().ok();
     }
+    // Windows, macOS and X11 take the icon from the window.  Wayland looks up
+    // ntsc-gui.desktop by the app id instead (assets/linux/install.sh).
+    let icon = eframe::icon_data::from_png_bytes(include_bytes!("../../../assets/icon.png"))
+        .expect("assets/icon.png is a valid PNG");
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_title("NTSC Composite Simulator")
+            .with_app_id("ntsc-gui")
+            .with_icon(icon)
             .with_inner_size([1280.0, 800.0])
             .with_min_inner_size([900.0, 600.0])
             .with_drag_and_drop(true),
