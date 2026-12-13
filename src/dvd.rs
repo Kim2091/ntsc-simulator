@@ -758,7 +758,8 @@ pub fn encoder_args(cfg: &DvdConfig) -> Vec<String> {
     ]);
     // Closed GOPs; interlaced coding with field DCT and alternate scan.
     if cfg.interlaced() {
-        a.extend(["-flags", "+cgop+ilme+ildct", "-alternate_scan", "1", "-top", "1"].map(String::from));
+        // The field order comes from the filter: ffmpeg 9 has no `-top`.
+        a.extend(["-vf", "setfield=tff", "-flags", "+cgop+ilme+ildct", "-alternate_scan", "1"].map(String::from));
     } else {
         a.extend(["-flags", "+cgop"].map(String::from));
     }

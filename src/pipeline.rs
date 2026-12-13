@@ -1650,7 +1650,7 @@ fn spawn_ffmpeg_writer(
         "-i".into(), "pipe:0".into(),
     ];
     if interlaced {
-        args.extend(["-vf", "setfield=tff", "-flags", "+ilme+ildct", "-top", "1"].map(String::from));
+        args.extend(["-vf", "setfield=tff", "-flags", "+ilme+ildct"].map(String::from));
     }
     args.extend(writer_codec_args(output, opts)?);
     args.extend(["-v".into(), "error".into()]);

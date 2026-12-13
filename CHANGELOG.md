@@ -2,6 +2,8 @@
 
 Newest first.
 
+- **Interlaced output and DVD presets on ffmpeg 9**: the interlaced encodes passed `-top 1`, which ffmpeg 9 no longer accepts for encoding, so they failed with "write failed: Broken pipe". The field order is now set with the `setfield` filter, which older versions have too.
+
 - **Linux release binaries**: releases now include a Linux x86-64 build of the GUI and the command-line tool, built on Ubuntu 22.04 so it runs on distributions with glibc 2.35 or newer.
 
 - **App icon**: the GUI window has its own icon. Wayland takes it from a menu entry, which `install.sh` in the Linux download adds.

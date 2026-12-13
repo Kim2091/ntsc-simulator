@@ -505,7 +505,7 @@ On one thread at 640×480, `--preset lq` runs at about 28 fps, `legacy-lq` about
 
 ## Testing
 
-`cargo test --profile fasttest` runs the suite with optimisation but without the slow LTO link. `tests/output_lock.rs` renders fixed pictures and short videos with fixed seeds: `tests/locks/legacy.txt` locks the legacy presets, effects off and the DVD path (these must never change), and `tests/locks/presets.txt` locks `lq`/`mq`/`hq` and the deck profiles (rewritten deliberately with `NTSC_UPDATE_LOCKS=presets`). `cargo run --release --example vhs_measure -- <preset> [flag=value ...]` prints the luma frequency response and S/N of a setting.
+`cargo test --profile fasttest` runs the suite with optimisation but without the slow LTO link. `tests/output_lock.rs` renders fixed pictures and short videos with fixed seeds: `tests/locks/legacy.txt` locks the legacy presets, effects off and the DVD path (these must never change), and `tests/locks/presets.txt` locks `lq`/`mq`/`hq` and the deck profiles (rewritten deliberately with `NTSC_UPDATE_LOCKS=presets`). The stored hashes are from Windows: on Linux `output_lock` fails because the system maths functions round differently, which changes at most about 0.003 % of the 8-bit values by one level (`--preset lq`, 640x480), so do not update the locks there. `cargo run --release --example vhs_measure -- <preset> [flag=value ...]` prints the luma frequency response and S/N of a setting.
 
 ## Regenerating the images
 
