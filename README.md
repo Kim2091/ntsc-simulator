@@ -533,6 +533,7 @@ NTSC Composite Simulator is licensed under the [Apache License 2.0](LICENSE). Jo
 | `serde`, `serde_json` | MIT OR Apache-2.0 | preset files |
 | `eframe` (egui) | MIT OR Apache-2.0 | GUI (`gui` feature) |
 | `rfd` | MIT | GUI file dialogs (`gui` feature) |
+| `winresource` | MIT | puts the icon into the Windows programs (build only) |
 
 The GUI embeds egui's default fonts (`epaint_default_fonts`): Ubuntu-Light (Ubuntu Font Licence 1.0), Noto Emoji (SIL Open Font License 1.1), Hack (MIT) and emoji-icon-font (MIT). One transitive crate, `self_cell`, is dual-licensed Apache-2.0 OR GPL-2.0-only and is used under Apache-2.0.
 

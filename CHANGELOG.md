@@ -6,7 +6,7 @@ Newest first.
 
 - **Linux release binaries**: releases now include a Linux x86-64 build of the GUI and the command-line tool, built on Ubuntu 22.04 so it runs on distributions with glibc 2.35 or newer.
 
-- **App icon**: the GUI window has its own icon. Wayland takes it from a menu entry, which `install.sh` in the Linux download adds.
+- **App icon**: the GUI window has its own icon. Wayland takes it from a menu entry, which `install.sh` in the Linux download adds. On Windows both programs carry it (`build.rs`, `assets/icon.ico`), so Explorer shows it too.
 
 - **DVD encode on older ffmpeg builds**: the MPEG-2 encode passed `-intra_dc_precision`, a private `mpeg2video` option that older ffmpeg builds lack, so every DVD preset failed there with "Unrecognized option 'intra_dc_precision'". The encoder now asks ffmpeg once which option it has and falls back to the generic `-dc 9`. On ffmpeg 8.1 both give byte-identical streams (9-bit intra DC), so output is unchanged.
 
