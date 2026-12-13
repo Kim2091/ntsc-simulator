@@ -2,6 +2,8 @@
 
 Newest first.
 
+- **Linux release binaries**: releases now include a Linux x86-64 build of the GUI and the command-line tool, built on Ubuntu 22.04 so it runs on distributions with glibc 2.35 or newer.
+
 - **DVD encode on older ffmpeg builds**: the MPEG-2 encode passed `-intra_dc_precision`, a private `mpeg2video` option that older ffmpeg builds lack, so every DVD preset failed there with "Unrecognized option 'intra_dc_precision'". The encoder now asks ffmpeg once which option it has and falls back to the generic `-dc 9`. On ffmpeg 8.1 both give byte-identical streams (9-bit intra DC), so output is unchanged.
 
 - **Analog-style source ringing (`--ringing-freq`, `--ringing-direction`)**: the source enhancement (`--edge-ringing`) was a linear-phase unsharp mask with a fixed 1.5 MHz lowpass, so it rang equally on both sides of an edge with outlines about 8 px apart. `--ringing-freq` sets the filter's cutoff and so the outline spacing (one period: 1.5 MHz 8.1 px, 2.5 MHz 4.8 px, 3 MHz 4.0 px at 640 wide), and `--ringing-direction 1` uses a causal analog lowpass (4th-order Chebyshev, 1 dB ripple) advanced by its low-frequency group delay so edges stay put: on a step, 98.9 % of the ringing energy is right of the edge (0.5: 89 %, 0: 50 %), with a faint pre-shoot on the left, as on real tapes. Defaults (1.5 MHz, 0) give the old output exactly; legacy presets unchanged. `lq`/`mq`/`hq` use 2.75 MHz (outlines about 4.4 px apart, the middle of the 4-5 px seen on real tapes) and direction 1; preset locks and README samples updated. `examples/ringing_measure.rs` measures and crops it.

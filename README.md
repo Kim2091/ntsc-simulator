@@ -40,7 +40,9 @@ It is built for people who need believable analog and early-digital artefacts, f
 
 ## Building
 
-Requirements:
+Ready-made programs are on the [releases page](https://github.com/Kim2091/ntsc-simulator/releases). The Linux build needs glibc 2.35 or newer (Ubuntu 22.04, Debian 12, Fedora 36 or later).
+
+Requirements to build it yourself:
 
 - Rust 1.95 or newer (the GUI needs it; the command-line tool alone builds with older versions).
 - [ffmpeg](https://ffmpeg.org/) and ffprobe on your `PATH` for video input and output and for the DVD path. They are only run as separate programs; they are not linked into or shipped with this project. Still images through the analog path do not need them.
