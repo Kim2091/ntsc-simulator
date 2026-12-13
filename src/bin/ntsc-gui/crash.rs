@@ -152,8 +152,9 @@ mod tests {
         let _ = std::fs::remove_file(&log);
 
         // A failed allocation is logged before the null pointer is returned.
+        // black_box: the optimiser may drop an unused malloc and assume it worked.
         let p = unsafe { LoggingAlloc.alloc(Layout::from_size_align(isize::MAX as usize / 2, 1).unwrap()) };
-        assert!(p.is_null());
+        assert!(std::hint::black_box(p).is_null());
         let text = std::fs::read_to_string(&log).unwrap();
         assert!(text.contains("memory allocation of 4611686018427387903 bytes"), "{text}");
         let _ = std::fs::remove_file(&log);
